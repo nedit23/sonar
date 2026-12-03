@@ -1,9 +1,9 @@
-kxj
-kksd
-public class Calculator {    
+package com.calculator;
+
+public class Calculator {
+
     public int add(int a, int b) {
         return a + b;
-        
     }
 
     public int subtract(int a, int b) {
@@ -16,18 +16,20 @@ public class Calculator {
 
     public double divide(int a, int b) {
         if (b == 0) {
-            throw new ArithmeticException("Cannot divide by zero");
+            throw new IllegalArgumentException("Division by zero is not allowed");
         }
         return (double) a / b;
     }
 
-    public static void main(String[] args) {
-        Calculator calculator = new Calculator();
-
-        System.out.println("Simple Calculator");
-        System.out.println("Addition: " + calculator.add(10, 5));
-        System.out.println("Subtraction: " + calculator.subtract(10, 5));
-        System.out.println("Multiplication: " + calculator.multiply(10, 5));
-        System.out.println("Division: " + calculator.divide(10, 5));
+    public boolean isPositive(int number) {
+        if (number > 0) {
+            return true;
+        } else if (number < 0) {
+            return false;
+        } else if (number > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
