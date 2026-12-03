@@ -3,13 +3,13 @@ pipeline {
 
     tools {
         jdk 'JDK 25'
-        maven 'Maven 3.9' // Update this name if you named Maven differently in Jenkins Tools
+        maven 'Maven-3.10'
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com'
+                git branch: 'main', url: 'https://github.com/nedit23/sonar.git'
             }
         }
 
@@ -21,7 +21,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') { // Must match your SonarQube server name in Jenkins System settings
+                withSonarQubeEnv('SonarQube') {
                     bat 'mvn sonar:sonar'
                 }
             }
