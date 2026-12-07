@@ -30,8 +30,7 @@ pipeline {
         stage('Push Docker Image') {
             steps {
                 script {
-                    // Replace 'dockerhub-credentials' with your Docker Hub Credential ID in Jenkins
-                    docker.withRegistry('https://docker.com', 'dockerhub-credentials') {
+                    docker.withRegistry('https://docker.com', 'Dockerhub-credentials') {
                         app.push()
                     }
                 }
@@ -48,4 +47,3 @@ pipeline {
         }
     }
 }
-
