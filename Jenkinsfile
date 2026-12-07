@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/nedit23/sonar.git'
+                git branch: 'main', url: 'https://github.com'
             }
         }
 
@@ -21,18 +21,15 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    app = docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
-                }
+                bat "docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} ."
             }
         }
 
         stage('Push Docker Image') {
             steps {
-                script {
-                    docker.withRegistry('https://docker.com', 'Dockerhub-credentials') {
-                        app.push()
-                    }
+                withCredentials([usernamePassword(credentialsId: 'Dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat "docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}"
                 }
             }
         }
