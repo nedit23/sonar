@@ -2,16 +2,14 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'thejusnparihar/jenkins-java-app'
-        DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+        DOCKER_IMAGE = "thejusnparihar/jenkins-java-app"
     }
 
     stages {
-
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/nedit23/sonar.git'
+                git branch: 'main', url: 'https://github.com'
             }
         }
 
@@ -24,7 +22,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
+                    app = docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
                 }
             }
         }
@@ -32,17 +30,9 @@ pipeline {
         stage('Push Docker Image') {
             steps {
                 script {
-                    docker.withRegistry(
-                        'https://index.docker.io/v1/',
-                        DOCKER_CREDENTIALS
-                    ) {
-                        docker.image(
-                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
-                        ).push()
-
-                        docker.image(
-                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
-                        ).push('latest')
+                    // Replace 'dockerhub-credentials' with your Docker Hub Credential ID in Jenkins
+                    docker.withRegistry('https://docker.com', 'dockerhub-credentials') {
+                        app.push()
                     }
                 }
             }
@@ -50,12 +40,12 @@ pipeline {
     }
 
     post {
-        success {
-            echo 'Docker image successfully pushed to Docker Hub!'
-        }
-
         failure {
             echo 'Pipeline execution failed!'
         }
+        success {
+            echo 'Pipeline executed successfully!'
+        }
     }
 }
+
